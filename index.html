@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Work Suit</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --bg-color: #f4f7f6;
+            --star-color: #ffc107;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --dark-color: #1a252f;
+            --wa-color: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 10px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Branding & Colorful Logo Header */
+        .brand-header {
+            text-align: center;
+            margin: 10px 0 18px 0;
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #007bff 0%, #6610f2 50%, #e83e8c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #007bff, #e83e8c);
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            -webkit-text-fill-color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+
+        .tagline {
+            color: #666;
+            margin: 4px 0 0 0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Search & Controls Section */
+        .control-container {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            max-width: 800px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            outline: none;
+            background-color: #f9f9f9;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        select {
+            flex: 1;
+            padding: 10px 6px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            outline: none;
+            background-color: #f9f9f9;
+            width: 50%;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            flex: 1;
+            width: 100%;
+        }
+
+        .worker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: white;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .badge {
+            background: #eef5ff;
+            color: var(--primary-color);
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .details {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .rating-summary {
+            color: var(--star-color);
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: #fffdf0;
+            padding: 5px 8px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .call-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background-color: var(--success-color);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            box-shadow: 0 2px 5px rgba(40, 167, 69, 0.2);
+            cursor: pointer;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--wa-color);
+            color: white;
+            padding: 10px 12px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .feedback-section {
+            border-top: 1px solid #f0f0f0;
+            padding-top: 10px;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #e0e0e0;
+            margin: 2px 0 6px 0;
+        }
+
+        .star-rating .star.selected {
+            color: var(--star-color);
+        }
+
+        .feedback-input {
+            width: 100%;
+            padding: 8px;
+            font-size: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            outline: none;
+        }
+
+        .submit-review-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .reviews-list {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .review-item {
+            background: #f9f9f9;
+            padding: 6px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            border-left: 3px solid var(--star-color);
+        }
+
+        .view-more-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 2px 0;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Register Worker Section */
+        .register-section {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            max-width: 800px;
+            margin: 25px auto 20px auto;
+        }
+
+        .register-section h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: var(--dark-color);
+            text-align: center;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 13px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .reg-btn {
+            background-color: var(--dark-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* Bottom Ads Section */
+        .ads-wrapper {
+            margin-top: 30px;
+            border-top: 2px dashed #e0e0e0;
+            padding-top: 20px;
+        }
+
+        .ad-contact-strip {
+            max-width: 800px;
+            margin: 0 auto 10px auto;
+            text-align: center;
+            background: #fffdf0;
+            border: 1px dashed var(--star-color);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .ad-contact-strip a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* WHATSAPP SIZE COMPACT POPUP AD */
+        .ad-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .ad-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .ad-modal-card {
+            background: transparent;
+            width: 85%;
+            max-width: 300px;
+            position: relative;
+            transform: scale(0.85);
+            transition: transform 0.3s ease;
+        }
+
+        .ad-modal-overlay.active .ad-modal-card {
+            transform: scale(1);
+        }
+
+        .ad-close-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ccc;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .ad-modal-body {
+            display: block;
+            text-decoration: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background: #ffffff;
+        }
+
+        .ad-modal-body img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 20px;
+            background-color: var(--dark-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: var(--star-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WHATSAPP IMAGE SIZE POPUP AD -->
+    <div class="ad-modal-overlay" id="adModalOverlay">
+        <div class="ad-modal-card">
+            <button class="ad-close-btn" id="adCloseBtn">✕</button>
+            <div class="ad-modal-body">
+                <img id="adImage" src="" alt="Advertisement">
+            </div>
+        </div>
+    </div>
+
+    <!-- Colorful Logo Header -->
+    <div class="brand-header">
+        <div class="logo-container">
+            <span class="logo-icon">🧰</span>
+            <span>Work Suit</span>
+        </div>
+        <p class="tagline">Find Job....Find Worker</p>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="control-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 പേര്, തൊഴിൽ, സ്ഥലം തിരയുക...">
+        <div class="filter-row">
+            <select id="jobSelect">
+                <option value="">All Works</option>
+            </select>
+
+            <select id="placeSelect">
+                <option value="">All Places</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Worker Cards Grid -->
+        <div class="worker-grid" id="workerList"></div>
+
+        <!-- Registration Form -->
+        <div class="register-section">
+            <h3>👷‍♂️ Register Your Work</h3>
+            <div class="form-group">
+                <input type="text" id="regName" class="form-input" placeholder="പേര്">
+                <input type="text" id="regJob" class="form-input" placeholder="തൊഴിൽ (ഉദാ: Painter, Electrician)">
+                <input type="text" id="regPlace" class="form-input" placeholder="സ്ഥലം">
+                <input type="tel" id="regPhone" class="form-input" placeholder="ഫോൺ നമ്പർ">
+                <button class="reg-btn" id="regSubmitBtn">രജിസ്റ്റർ ചെയ്യുക</button>
+            </div>
+        </div>
+
+        <!-- Bottom Ads Section -->
+        <div class="ads-wrapper">
+            <div class="ad-contact-strip">
+                📢 പരസ്യം നൽകാൻ വിളിക്കൂ: <a href="tel:9645348589">9645348589</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Any queries please contact: <a href="tel:9645348589">9645348589</a>
+    </div>
+
+    <!-- Firebase & Logic Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDUoUhtBBtASsyOXnJWTaEEzBjDGwMnX-w",
+            authDomain: "work-suit-58451.firebaseapp.com",
+            projectId: "work-suit-58451",
+            storageBucket: "work-suit-58451.firebasestorage.app",
+            messagingSenderId: "732630215662",
+            appId: "1:732630215662:web:1eee10b8ae920fc17f7cff"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let allWorkers = [];
+        let allReviews = {}; 
+        let selectedRatings = {};
+        let pendingPhoneCall = null;
+
+        // --- LOCAL IMAGE ADS (ആവർത്തിക്കാതെ ക്രമമായി വരാൻ) ---
+        const adsList = [
+            "adsf.jpg",
+            "adsf2.jpg",
+            "adsf3.jpg",
+            "adsf4.jpg"
+        ];
+        
+        let currentAdIndex = 0; // ചിത്രങ്ങളുടെ ക്രമം ഓർത്തു വെക്കാൻ
+
+        // --- POPUP AD LOGIC ---
+        const adModalOverlay = document.getElementById('adModalOverlay');
+        const adCloseBtn = document.getElementById('adCloseBtn');
+        const adImage = document.getElementById('adImage');
+
+        function showPopUpAd(phoneNumber = null) {
+            pendingPhoneCall = phoneNumber;
+            
+            if (adsList.length > 0) {
+                const currentAd = adsList[currentAdIndex];
+                adImage.src = currentAd;
+                adModalOverlay.classList.add('active');
+
+                // അടുത്ത തവണ വരുമ്പോൾ അടുത്ത ചിത്രം വരാൻ ഇൻഡക്സ് കൂട്ടുന്നു
+                currentAdIndex = (currentAdIndex + 1) % adsList.length;
+            }
+        }
+
+        function closePopUpAd() {
+            adModalOverlay.classList.remove('active');
+            
+            if (pendingPhoneCall) {
+                window.location.href = `tel:${pendingPhoneCall}`;
+                pendingPhoneCall = null;
+            }
+        }
+
+        adCloseBtn.addEventListener('click', closePopUpAd);
+        
+        adModalOverlay.addEventListener('click', (e) => {
+            if (e.target === adModalOverlay) {
+                closePopUpAd();
+            }
+        });
+
+        // പേജ് ലോഡ് ആകുമ്പോൾ പോപ്പ്-അപ്പ് വരുക
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showPopUpAd();
+            }, 800);
+        });
+
+        // Realtime Listener for Workers
+        function listenToWorkers() {
+            const q = query(collection(db, "workers"));
+            onSnapshot(q, (snapshot) => {
+                allWorkers = [];
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    allWorkers.push({
+                        id: doc.id,
+                        name: data.name || "",
+                        job: data.job || "",
+                        place: data.place || "",
+                        phone: data.phone || ""
+                    });
+                });
+                
+                updateDropdowns();
+                filterData();
+            });
+        }
+
+        // Dynamic Dropdowns Generation
+        function updateDropdowns() {
+            const jobSelect = document.getElementById('jobSelect');
+            const placeSelect = document.getElementById('placeSelect');
+
+            const currentJob = jobSelect.value;
+            const currentPlace = placeSelect.value;
+
+            const jobs = [...new Set(allWorkers.map(w => w.job.trim()).filter(Boolean))].sort();
+            const places = [...new Set(allWorkers.map(w => w.place.trim()).filter(Boolean))].sort();
+
+            jobSelect.innerHTML = '<option value="">All Works</option>';
+            jobs.forEach(job => {
+                const option = document.createElement('option');
+                option.value = job;
+                option.textContent = job;
+                if (job.toLowerCase() === currentJob.toLowerCase()) option.selected = true;
+                jobSelect.appendChild(option);
+            });
+
+            placeSelect.innerHTML = '<option value="">All Places</option>';
+            places.forEach(place => {
+                const option = document.createElement('option');
+                option.value = place;
+                option.textContent = place;
+                if (place.toLowerCase() === currentPlace.toLowerCase()) option.selected = true;
+                placeSelect.appendChild(option);
+            });
+        }
+
+        // Realtime Listener for Reviews
+        function listenToReviews() {
+            const q = query(collection(db, "reviews"));
+            onSnapshot(q, (snapshot) => {
+                allReviews = {};
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    if (!allReviews[data.workerId]) {
+                        allReviews[data.workerId] = [];
+                    }
+                    allReviews[data.workerId].push(data);
+                });
+                filterData();
+            });
+        }
+
+        listenToWorkers();
+        listenToReviews();
+
+        function renderWorkers(workers) {
+            const container = document.getElementById('workerList');
+            container.innerHTML = '';
+
+            if (workers.length === 0) {
+                container.innerHTML = '<div style="text-align:center; grid-column: 1/-1; color:#888; padding: 20px;">വിവരങ്ങൾ ലഭ്യമല്ല.</div>';
+                return;
+            }
+
+            workers.forEach(worker => {
+                const workerReviews = allReviews[worker.id] || [];
+                
+                let avgRating = 0;
+                if (workerReviews.length > 0) {
+                    const sum = workerReviews.reduce((acc, curr) => acc + curr.rating, 0);
+                    avgRating = (sum / workerReviews.length).toFixed(1);
+                }
+
+                const shareText = encodeURIComponent(`Work Suit - വിശ്വസ്തരായ തൊഴിലാളികൾ:\n👤 ${worker.name.trim()}\n🛠️ ${worker.job}\n📍 ${worker.place}\n📞 ${worker.phone}\n\nവെബ്‌സൈറ്റ് സന്ദർശിക്കുക: ${window.location.href}`);
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <h3>${worker.name.trim()}</h3>
+                            <span class="badge">${worker.job}</span>
+                        </div>
+                        <div class="details">📍 <strong>${worker.place}</strong></div>
+                        <div class="rating-summary">
+                            ⭐ ${avgRating > 0 ? avgRating + ' / 5 (' + workerReviews.length + ' റിവ്യൂസ്)' : 'റേറ്റിംഗ് ലഭിച്ചിട്ടില്ല'}
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="call-btn" onclick="triggerCallWithAd('${worker.phone}')">📞 ${worker.phone}</button>
+                        <a href="https://api.whatsapp.com/send?text=${shareText}" target="_blank" class="share-btn">📲 Share</a>
+                    </div>
+
+                    <div class="feedback-section">
+                        <strong style="font-size: 11px; color:#444;">റേറ്റിംഗും അഭിപ്രായവും നൽകുക:</strong>
+                        <div class="star-rating" data-worker-id="${worker.id}">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="text" class="feedback-input" id="comment-${worker.id}" placeholder="അഭിപ്രായം ടൈപ്പ് ചെയ്യുക...">
+                        <button class="submit-review-btn" id="btn-${worker.id}">Submit Review</button>
+
+                        <div class="reviews-list" id="reviews-container-${worker.id}">
+                            ${renderReviewsList(workerReviews, worker.id, false)}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+
+                document.getElementById(`btn-${worker.id}`).addEventListener('click', () => submitReview(worker.id));
+            });
+
+            setupStarRatingEvents();
+        }
+
+        window.triggerCallWithAd = function(phone) {
+            showPopUpAd(phone);
+        };
+
+        function renderReviewsList(reviews, workerId, showAll) {
+            if (reviews.length === 0) {
+                return '<div style="color:#aaa; font-size:11px; margin-top:4px;">ആദ്യത്തെ റിവ്യൂ നൽകൂ!</div>';
+            }
+
+            const visibleReviews = showAll ? reviews : reviews.slice(0, 2);
+            let html = visibleReviews.map(r => `
+                <div class="review-item">
+                    <strong>⭐ ${r.rating}/5</strong> - ${r.comment}
+                </div>
+            `).join('');
+
+            if (!showAll && reviews.length > 2) {
+                html += `<button class="view-more-btn" onclick="toggleReviews('${workerId}')">View More Reviews (+${reviews.length - 2})</button>`;
+            } else if (showAll && reviews.length > 2) {
+                html += `<button class="view-more-btn" onclick="toggleReviews('${workerId}')">Show Less</button>`;
+            }
+
+            return html;
+        }
+
+        window.toggleReviews = function(workerId) {
+            const workerReviews = allReviews[workerId] || [];
+            const container = document.getElementById(`reviews-container-${workerId}`);
+            const isExpanded = container.getAttribute('data-expanded') === 'true';
+            container.innerHTML = renderReviewsList(workerReviews, workerId, !isExpanded);
+            container.setAttribute('data-expanded', !isExpanded);
+        }
+
+        function setupStarRatingEvents() {
+            document.querySelectorAll('.star-rating').forEach(starContainer => {
+                const workerId = starContainer.getAttribute('data-worker-id');
+                const stars = starContainer.querySelectorAll('.star');
+
+                stars.forEach(star => {
+                    star.addEventListener('click', function() {
+                        const val = parseInt(this.getAttribute('data-value'));
+                        selectedRatings[workerId] = val;
+                        
+                        stars.forEach(s => {
+                            if (parseInt(s.getAttribute('data-value')) <= val) {
+                                s.classList.add('selected');
+                            } else {
+                                s.classList.remove('selected');
+                            }
+                        });
+                    });
+                });
+            });
+        }
+
+        async function submitReview(workerId) {
+            const rating = selectedRatings[workerId];
+            const commentInput = document.getElementById(`comment-${workerId}`);
+            const comment = commentInput.value.trim();
+
+            if (!rating || !comment) {
+                alert('ദയവായി റേറ്റിംഗും അഭിപ്രായവും നൽകുക!');
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, "reviews"), {
+                    workerId: workerId,
+                    rating: rating,
+                    comment: comment,
+                    timestamp: new Date()
+                });
+
+                alert('നിങ്ങളുടെ റിവ്യൂ സമർപ്പിച്ചു!');
+                selectedRatings[workerId] = null;
+                commentInput.value = '';
+            } catch (e) {
+                console.error("Error adding review: ", e);
+                alert("റിവ്യൂ സമർപ്പിക്കുന്നതിൽ തടസ്സം നേരിട്ടു.");
+            }
+        }
+
+        // Search & Filter
+        function filterData() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const selectedJob = document.getElementById('jobSelect').value.toLowerCase();
+            const selectedPlace = document.getElementById('placeSelect').value.toLowerCase();
+
+            const filtered = allWorkers.filter(worker => {
+                const matchSearch = worker.name.toLowerCase().includes(searchQuery) || 
+                                    worker.job.toLowerCase().includes(searchQuery) || 
+                                    worker.place.toLowerCase().includes(searchQuery);
+                const matchJob = selectedJob === '' || worker.job.toLowerCase() === selectedJob;
+                const matchPlace = selectedPlace === '' || worker.place.toLowerCase() === selectedPlace;
+
+                return matchSearch && matchJob && matchPlace;
+            });
+
+            renderWorkers(filtered);
+        }
+
+        let searchTimer;
+        document.getElementById('searchInput').addEventListener('input', () => {
+            filterData();
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                if(document.getElementById('searchInput').value.trim() !== '') {
+                    showPopUpAd();
+                }
+            }, 1500);
+        });
+
+        document.getElementById('jobSelect').addEventListener('change', () => {
+            filterData();
+            showPopUpAd();
+        });
+
+        document.getElementById('placeSelect').addEventListener('change', () => {
+            filterData();
+            showPopUpAd();
+        });
+
+        // Submit New Worker
+        document.getElementById('regSubmitBtn').addEventListener('click', async () => {
+            const name = document.getElementById('regName').value.trim();
+            const job = document.getElementById('regJob').value.trim();
+            const place = document.getElementById('regPlace').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+
+            if (!name || !job || !place || !phone) {
+                alert('ദയവായി എല്ലാ വിവരങ്ങളും നൽകുക!');
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, "workers"), {
+                    name, job, place, phone,
+                    timestamp: new Date()
+                });
+
+                alert('രജിസ്ട്രേഷൻ വിജയകരമായി പൂർത്തിയായി! വെബ്‌സൈറ്റിൽ തത്സമയം ചേർത്തിട്ടുണ്ട്.');
+                document.getElementById('regName').value = '';
+                document.getElementById('regJob').value = '';
+                document.getElementById('regPlace').value = '';
+                document.getElementById('regPhone').value = '';
+            } catch (e) {
+                console.error("Error registering worker:", e);
+                alert('വിവരങ്ങൾ സമർപ്പിക്കുന്നതിൽ തടസ്സം നേരിട്ടു.');
+            }
+        });
+    </script>
+</body>
+</html>

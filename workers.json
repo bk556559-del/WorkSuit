@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Aboobacker K",
+    "job": "Cleaning",
+    "place": "Choorakkode",
+    "phone": "9645348589"
+  },
+  {
+    "id": 2,
+    "name": "Ashiq",
+    "job": "Taxi Driver",
+    "place": "Vallapuzha",
+    "phone": "9961404758"
+  },
+  {
+    "id": 3,
+    "name": "Pranav PP",
+    "job": "Automobile Mechanic",
+    "place": "Choorakkode",
+    "phone": "8943279034"
+  },
+  {
+    "id": 4,
+    "name": "Amir T",
+    "job": "Painter",
+    "place": "Maruthur",
+    "phone": "9526946679"
+  }
+]
